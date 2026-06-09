@@ -1,0 +1,9 @@
+role=llm_algorithm_intern
+minimum_path=HuggingFace transformers > One RAG project with evaluation > Resume rewrite around proof > Application system + outreach
+top_p1=Resume rewrite around proof > HuggingFace transformers > One RAG project with evaluation > Application system + outreach > Linux + CLI basics > Transformer fundamentals > Model fine-tuning with LoRA
+defer=CUDA fundamentals > Deep theory proofs
+behind=true
+keep=HuggingFace transformers > One RAG project with evaluation > Resume rewrite around proof > Application system + outreach
+cut=CUDA fundamentals > Deep theory proofs
+next_7_days=Freeze new courses; work only on the current project, resume bullets, and applications. | Cut every P3/P4 item until one visible artifact is shipped. | Reduce project scope before reducing README, evaluation, demo, or resume proof quality.
+warnings=4

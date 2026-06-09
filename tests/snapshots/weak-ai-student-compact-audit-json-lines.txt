@@ -1,0 +1,9 @@
+role=llm_algorithm_intern
+minimum_path=Git + GitHub workflow > PyTorch fundamentals > HuggingFace transformers > One RAG project with evaluation > Resume rewrite around proof > Application system + outreach
+top_p1=Resume rewrite around proof > Git + GitHub workflow > HuggingFace transformers > Linux + CLI basics > PyTorch fundamentals > One RAG project with evaluation > Transformer fundamentals > Application system + outreach
+defer=CUDA fundamentals
+behind=false
+keep=Git + GitHub workflow > PyTorch fundamentals > HuggingFace transformers > One RAG project with evaluation
+cut=CUDA fundamentals > Deep theory proofs
+next_7_days=Start the first P1 task and define a visible proof artifact before studying. | Reserve at least one session for resume or application conversion. | Review route weekly and cut low-ROI tasks when progress slips.
+warnings=6

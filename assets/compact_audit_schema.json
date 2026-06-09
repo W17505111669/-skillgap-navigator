@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkillGap Navigator Compact Audit Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "compact_audit_schema_version",
+    "target_role_key",
+    "target_role_label",
+    "counts",
+    "route_summary",
+    "minimum_path",
+    "top_p1_checks",
+    "defer_checks",
+    "route_correction",
+    "warnings"
+  ],
+  "properties": {
+    "compact_audit_schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "target_role_key": {
+      "type": "string"
+    },
+    "target_role_label": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_sources",
+        "skills_scored",
+        "minimum_path_items",
+        "p1_decisions_available",
+        "p1_checks_returned",
+        "defer_decisions_available",
+        "defer_checks_returned",
+        "warnings"
+      ],
+      "properties": {
+        "evidence_sources": {
+          "type": "integer"
+        },
+        "skills_scored": {
+          "type": "integer"
+        },
+        "minimum_path_items": {
+          "type": "integer"
+        },
+        "p1_decisions_available": {
+          "type": "integer"
+        },
+        "p1_checks_returned": {
+          "type": "integer"
+        },
+        "defer_decisions_available": {
+          "type": "integer"
+        },
+        "defer_checks_returned": {
+          "type": "integer"
+        },
+        "warnings": {
+          "type": "integer"
+        }
+      }
+    },
+    "route_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_route_hours",
+        "estimated_readiness_weeks",
+        "available_weeks",
+        "fits_calendar",
+        "fits_buffer",
+        "capacity_ok",
+        "stage_counts"
+      ],
+      "properties": {
+        "total_route_hours": {
+          "type": "integer"
+        },
+        "estimated_readiness_weeks": {
+          "type": "integer"
+        },
+        "available_weeks": {
+          "type": "integer"
+        },
+        "fits_calendar": {
+          "type": "boolean"
+        },
+        "fits_buffer": {
+          "type": "boolean"
+        },
+        "capacity_ok": {
+          "type": "boolean"
+        },
+        "stage_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "screening": {
+              "type": "integer"
+            },
+            "interview": {
+              "type": "integer"
+            },
+            "project": {
+              "type": "integer"
+            },
+            "application": {
+              "type": "integer"
+            },
+            "defer": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "minimum_path": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/compact_audit_item"
+      }
+    },
+    "top_p1_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/compact_audit_item"
+      }
+    },
+    "defer_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/compact_audit_item"
+      }
+    },
+    "route_correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "behind",
+        "keep",
+        "cut",
+        "next_7_days"
+      ],
+      "properties": {
+        "behind": {
+          "type": "boolean"
+        },
+        "keep": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cut": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_7_days": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "compact_audit_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill",
+        "priority",
+        "stage",
+        "hours",
+        "hiring_roi_label",
+        "relevance",
+        "evidence_refs",
+        "evidence_ref_count"
+      ],
+      "properties": {
+        "skill": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "Maintain"
+          ]
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "screening",
+            "interview",
+            "project",
+            "application",
+            "defer"
+          ]
+        },
+        "hours": {
+          "type": "integer"
+        },
+        "hiring_roi_label": {
+          "type": "string",
+          "enum": [
+            "Very High",
+            "High",
+            "Medium",
+            "Low"
+          ]
+        },
+        "relevance": {
+          "type": "number"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ref_count": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

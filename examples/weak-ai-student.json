@@ -1,0 +1,17 @@
+{
+  "university": "regional university",
+  "major": "computer science",
+  "year": "junior",
+  "gpa_level": "average",
+  "target_role": "LLM Algorithm Intern",
+  "target_company_level": "AI startup or large tech internship",
+  "current_skills": ["Python basics", "some machine learning theory"],
+  "current_projects": [],
+  "weak_areas": ["Git", "Linux", "PyTorch", "resume projects", "coding interview"],
+  "weekly_study_time": 10,
+  "timeline": "8 weeks",
+  "resume_status": "weak",
+  "coding_level": "beginner to intermediate",
+  "math_level": "basic linear algebra and probability",
+  "english_level": "can read docs, weak interview speaking"
+}

@@ -1,0 +1,1270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkillGap Navigator Model Health Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "model_health_schema_version",
+    "validation_status",
+    "validation_errors",
+    "health_gate_failures",
+    "counts",
+    "stage_counts",
+    "evidence_source_type_counts",
+    "role_seed_coverage",
+    "deferred_skills",
+    "progress_signal_health",
+    "progress_phrase_matrix_health",
+    "progress_update_corpus_health",
+    "progress_taxonomy_alignment_health"
+  ],
+  "properties": {
+    "model_health_schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "validation_errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "health_gate_failures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/health_gate_failure"
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "roles",
+        "skills",
+        "evidence_sources",
+        "evidence_metadata_records",
+        "role_aliases"
+      ],
+      "properties": {
+        "roles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skills": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_metadata_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "role_aliases": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "stage_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "screening",
+        "interview",
+        "project",
+        "application",
+        "defer"
+      ],
+      "properties": {
+        "screening": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interview": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "project": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "application": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defer": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "evidence_source_type_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "career_readiness_framework",
+        "internal_route_heuristic",
+        "official_occupational_profile"
+      ],
+      "properties": {
+        "career_readiness_framework": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "internal_route_heuristic": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "official_occupational_profile": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "role_seed_coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/role_seed_coverage"
+      }
+    },
+    "deferred_skills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/deferred_skill"
+      }
+    },
+    "progress_signal_health": {
+      "$ref": "#/$defs/progress_signal_health"
+    },
+    "progress_phrase_matrix_health": {
+      "$ref": "#/$defs/progress_phrase_matrix_health"
+    },
+    "progress_update_corpus_health": {
+      "$ref": "#/$defs/progress_update_corpus_health"
+    },
+    "progress_taxonomy_alignment_health": {
+      "$ref": "#/$defs/progress_taxonomy_alignment_health"
+    }
+  },
+  "$defs": {
+    "health_gate_failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "validation_status",
+        "severity",
+        "owner_hint",
+        "affected_paths",
+        "affected_refs",
+        "affected_case_names",
+        "remediation_actions",
+        "error_count",
+        "errors"
+      ],
+      "properties": {
+        "component": {
+          "type": "string",
+          "enum": [
+            "route_model",
+            "progress_signal_health",
+            "progress_phrase_matrix_health",
+            "progress_update_corpus_health",
+            "progress_taxonomy_alignment_health"
+          ]
+        },
+        "validation_status": {
+          "type": "string",
+          "const": "fail"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "high"
+          ]
+        },
+        "owner_hint": {
+          "type": "string",
+          "enum": [
+            "route_model",
+            "progress_signal_model",
+            "progress_phrase_matrix",
+            "progress_update_corpus",
+            "taxonomy_alignment"
+          ]
+        },
+        "affected_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "assets/route_model.json",
+              "assets/progress_signal_model.json",
+              "assets/progress_phrase_matrix.json",
+              "assets/progress_update_corpus.json"
+            ]
+          }
+        },
+        "affected_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^assets/(route_model|progress_signal_model|progress_phrase_matrix|progress_update_corpus)\\.json#/(|[A-Za-z0-9_]+(/[A-Za-z0-9_]+|/[0-9]+)*)$"
+          }
+        },
+        "affected_case_names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "remediation_actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/health_gate_remediation_action"
+          }
+        },
+        "error_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "health_gate_remediation_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_code",
+        "target_ref",
+        "summary"
+      ],
+      "properties": {
+        "action_code": {
+          "type": "string",
+          "enum": [
+            "route_model:fix_contract",
+            "progress_signal_model:fix_contract",
+            "progress_phrase_matrix:fix_contract",
+            "progress_update_corpus:fix_contract",
+            "taxonomy_alignment:sync_taxonomy"
+          ]
+        },
+        "target_ref": {
+          "type": "string",
+          "pattern": "^assets/(route_model|progress_signal_model|progress_phrase_matrix|progress_update_corpus)\\.json#/(|[A-Za-z0-9_]+(/[A-Za-z0-9_]+|/[0-9]+)*)$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "role_seed_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "seed_count",
+        "stages",
+        "evidence_ref_count",
+        "evidence_refs",
+        "has_screening",
+        "has_proof",
+        "has_application"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "screening",
+              "interview",
+              "project",
+              "application",
+              "defer"
+            ]
+          }
+        },
+        "evidence_ref_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "has_screening": {
+          "type": "boolean"
+        },
+        "has_proof": {
+          "type": "boolean"
+        },
+        "has_application": {
+          "type": "boolean"
+        }
+      }
+    },
+    "deferred_skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill",
+        "impact",
+        "max_role_relevance",
+        "evidence_refs"
+      ],
+      "properties": {
+        "skill": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 5
+        },
+        "max_role_relevance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "progress_signal_health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "validation_status",
+        "validation_errors",
+        "behind_marker_count",
+        "cuda_marker_count",
+        "chinese_negation_prefix_count",
+        "marker_group_count",
+        "marker_example_count",
+        "false_positive_marker_count",
+        "false_positive_pattern_count",
+        "false_positive_filters",
+        "marker_language_counts",
+        "marker_intent_counts",
+        "marker_field_counts",
+        "marker_risk_count",
+        "marker_risks",
+        "marker_overlap_count",
+        "marker_overlaps",
+        "distribution_warning_count",
+        "distribution_warnings",
+        "has_english_negation_pattern",
+        "has_chinese_negation_pattern"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "validation_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "behind_marker_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cuda_marker_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chinese_negation_prefix_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "marker_group_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "marker_example_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "false_positive_marker_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "false_positive_pattern_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "false_positive_filters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_false_positive_filter"
+          }
+        },
+        "marker_language_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "marker_intent_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "marker_field_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "marker_risk_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "marker_risks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_marker_risk"
+          }
+        },
+        "marker_overlap_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "marker_overlaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_marker_overlap"
+          }
+        },
+        "distribution_warning_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "distribution_warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_distribution_warning"
+          }
+        },
+        "has_english_negation_pattern": {
+          "type": "boolean"
+        },
+        "has_chinese_negation_pattern": {
+          "type": "boolean"
+        }
+      }
+    },
+    "progress_false_positive_filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "marker",
+        "pattern_count",
+        "patterns"
+      ],
+      "properties": {
+        "marker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pattern_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "progress_phrase_matrix_health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "validation_status",
+        "validation_errors",
+        "case_count",
+        "phrase_count",
+        "rendered_phrase_count",
+        "taxonomy_language_count",
+        "taxonomy_languages",
+        "taxonomy_signal_family_count",
+        "taxonomy_signal_families",
+        "language_counts",
+        "signal_family_counts",
+        "coverage_target_count",
+        "coverage_gap_count",
+        "coverage_targets",
+        "coverage_gaps",
+        "distribution_warning_count",
+        "distribution_warnings",
+        "rendered_signal_mismatch_count",
+        "rendered_signal_mismatches",
+        "case_rows"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "validation_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "case_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phrase_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rendered_phrase_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "taxonomy_language_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "taxonomy_languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh"
+            ]
+          }
+        },
+        "taxonomy_signal_family_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "taxonomy_signal_families": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "behind",
+              "behind_and_cuda",
+              "clean",
+              "cuda_detour"
+            ]
+          }
+        },
+        "language_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "signal_family_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "coverage_target_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage_gap_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage_targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_phrase_coverage_target"
+          }
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_phrase_coverage_target"
+          }
+        },
+        "distribution_warning_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "distribution_warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_distribution_warning"
+          }
+        },
+        "rendered_signal_mismatch_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rendered_signal_mismatches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_phrase_signal_mismatch"
+          }
+        },
+        "case_rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_phrase_matrix_case_health"
+          }
+        }
+      }
+    },
+    "progress_phrase_coverage_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "value",
+        "count",
+        "minimum",
+        "missing_count",
+        "status",
+        "target_code"
+      ],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "language",
+            "signal_family"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minimum": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "missing_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "target_code": {
+          "type": "string",
+          "enum": [
+            "phrase_matrix_coverage:language_minimum",
+            "phrase_matrix_coverage:signal_family_minimum"
+          ]
+        }
+      }
+    },
+    "progress_phrase_matrix_case_health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "language",
+        "signal_family",
+        "phrase_count",
+        "behind",
+        "cuda_detour"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "signal_family": {
+          "type": "string",
+          "enum": [
+            "behind",
+            "behind_and_cuda",
+            "clean",
+            "cuda_detour"
+          ]
+        },
+        "phrase_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "behind": {
+          "type": "boolean"
+        },
+        "cuda_detour": {
+          "type": "boolean"
+        }
+      }
+    },
+    "progress_phrase_signal_mismatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case",
+        "phrase",
+        "reason",
+        "expected_signals",
+        "actual_signals"
+      ],
+      "properties": {
+        "case": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phrase": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_signals": {
+          "$ref": "#/$defs/progress_signal_result"
+        },
+        "actual_signals": {
+          "$ref": "#/$defs/progress_signal_result"
+        }
+      }
+    },
+    "progress_signal_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "behind",
+        "cuda_detour"
+      ],
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "behind": {
+          "type": "boolean"
+        },
+        "cuda_detour": {
+          "type": "boolean"
+        }
+      }
+    },
+    "progress_update_corpus_health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "validation_status",
+        "validation_errors",
+        "case_count",
+        "behind_case_count",
+        "cuda_detour_case_count",
+        "clean_case_count",
+        "warning_code_counts",
+        "language_counts",
+        "case_type_counts",
+        "signal_family_counts",
+        "distribution_warning_count",
+        "distribution_warnings",
+        "case_rows"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "validation_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "case_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "behind_case_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cuda_detour_case_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clean_case_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warning_code_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "progress_update:cuda_detour",
+            "progress_update:route_correction"
+          ],
+          "properties": {
+            "progress_update:cuda_detour": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "progress_update:route_correction": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "language_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "case_type_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "signal_family_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "distribution_warning_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "distribution_warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_distribution_warning"
+          }
+        },
+        "case_rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/progress_update_corpus_case_health"
+          }
+        }
+      }
+    },
+    "progress_update_corpus_case_health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "language",
+        "case_type",
+        "signal_family",
+        "text_length",
+        "behind",
+        "cuda_detour",
+        "expected_warning_codes"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "case_type": {
+          "type": "string",
+          "enum": [
+            "boundary_suffix_clean",
+            "clean_false_positive",
+            "false_positive_with_multi_signal",
+            "false_positive_with_true_positive",
+            "marker_before_negation_clean",
+            "negated_clean",
+            "negation_with_cuda_detour",
+            "negation_with_true_positive"
+          ]
+        },
+        "signal_family": {
+          "type": "string",
+          "enum": [
+            "behind",
+            "behind_and_cuda",
+            "clean",
+            "cuda_detour"
+          ]
+        },
+        "text_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "behind": {
+          "type": "boolean"
+        },
+        "cuda_detour": {
+          "type": "boolean"
+        },
+        "expected_warning_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "progress_update:cuda_detour",
+              "progress_update:route_correction"
+            ]
+          }
+        }
+      }
+    },
+    "progress_taxonomy_alignment_health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "validation_status",
+        "validation_errors",
+        "alignment_gap_count",
+        "phrase_language_count",
+        "phrase_languages",
+        "corpus_language_count",
+        "corpus_languages",
+        "missing_corpus_languages",
+        "extra_corpus_languages",
+        "phrase_signal_family_count",
+        "phrase_signal_families",
+        "corpus_signal_family_count",
+        "corpus_signal_families",
+        "missing_corpus_signal_families",
+        "extra_corpus_signal_families"
+      ],
+      "properties": {
+        "validation_status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "validation_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alignment_gap_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phrase_language_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phrase_languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "corpus_language_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "corpus_languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "missing_corpus_languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extra_corpus_languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "phrase_signal_family_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phrase_signal_families": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "corpus_signal_family_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "corpus_signal_families": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "missing_corpus_signal_families": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extra_corpus_signal_families": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "progress_marker_risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "marker",
+        "risk_codes"
+      ],
+      "properties": {
+        "field": {
+          "type": "string",
+          "enum": [
+            "behind_markers",
+            "cuda_markers"
+          ]
+        },
+        "marker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "short_ascii_single_token",
+              "substring_of_another_marker"
+            ]
+          }
+        }
+      }
+    },
+    "progress_marker_overlap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "negation_prefix",
+        "negated_field",
+        "negated_marker",
+        "overlap_field",
+        "overlap_marker",
+        "sample",
+        "overlap_start",
+        "risk_code"
+      ],
+      "properties": {
+        "negation_prefix": {
+          "type": "string",
+          "minLength": 1
+        },
+        "negated_field": {
+          "type": "string",
+          "enum": [
+            "behind_markers",
+            "cuda_markers"
+          ]
+        },
+        "negated_marker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overlap_field": {
+          "type": "string",
+          "enum": [
+            "behind_markers",
+            "cuda_markers"
+          ]
+        },
+        "overlap_marker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sample": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overlap_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "risk_code": {
+          "type": "string",
+          "enum": [
+            "chinese_negation_prefix_creates_marker"
+          ]
+        }
+      }
+    },
+    "progress_distribution_warning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "value",
+        "count",
+        "total",
+        "share",
+        "threshold",
+        "warning_code"
+      ],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "language",
+            "intent",
+            "signal_family"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "warning_code": {
+          "type": "string",
+          "enum": [
+            "marker_distribution:language_dominance",
+            "marker_distribution:intent_dominance",
+            "phrase_matrix_distribution:language_dominance",
+            "phrase_matrix_distribution:signal_family_dominance",
+            "corpus_distribution:language_dominance",
+            "corpus_distribution:signal_family_dominance"
+          ]
+        }
+      }
+    }
+  }
+}

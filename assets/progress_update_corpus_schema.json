@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkillGap Navigator Progress Update Corpus",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/progress_update_case"
+      }
+    }
+  },
+  "$defs": {
+    "progress_update_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "language",
+        "case_type",
+        "signal_family",
+        "progress_update",
+        "expected_signals",
+        "expected_warning_codes"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "case_type": {
+          "type": "string",
+          "enum": [
+            "boundary_suffix_clean",
+            "clean_false_positive",
+            "false_positive_with_multi_signal",
+            "false_positive_with_true_positive",
+            "marker_before_negation_clean",
+            "negated_clean",
+            "negation_with_cuda_detour",
+            "negation_with_true_positive"
+          ]
+        },
+        "signal_family": {
+          "type": "string",
+          "enum": [
+            "behind",
+            "behind_and_cuda",
+            "clean",
+            "cuda_detour"
+          ]
+        },
+        "progress_update": {
+          "type": "string",
+          "minLength": 40
+        },
+        "expected_signals": {
+          "$ref": "#/$defs/progress_update_signals"
+        },
+        "expected_warning_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "progress_update:route_correction",
+              "progress_update:cuda_detour"
+            ]
+          }
+        }
+      }
+    },
+    "progress_update_signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "behind",
+        "cuda_detour"
+      ],
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "behind": {
+          "type": "boolean"
+        },
+        "cuda_detour": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

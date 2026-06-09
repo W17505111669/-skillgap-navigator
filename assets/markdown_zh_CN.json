@@ -1,0 +1,258 @@
+{
+  "title": "SkillGap Navigator 中文路线",
+  "sections": [
+    "当前诊断",
+    "技能差距雷达",
+    "高 ROI 学习顺序",
+    "最短实习路径",
+    "每周计划",
+    "先别浪费时间在这些事上",
+    "简历项目建议",
+    "风险提醒",
+    "每周调整策略"
+  ],
+  "table_headers": {
+    "radar": ["类别", "技能", "小时", "ROI", "优先级", "证据"],
+    "sequence": ["优先级", "阶段", "技能", "小时", "招聘 ROI", "第一步", "原因"],
+    "weekly": ["周次", "小时", "重点", "可检查产出"]
+  },
+  "categories": {
+    "Critical missing": "关键缺口",
+    "High ROI": "高 ROI",
+    "Low ROI now": "当前低 ROI"
+  },
+  "priority_labels": {
+    "Maintain": "保持",
+    "P1": "P1 本周开始",
+    "P2": "P2 跟进",
+    "P3": "P3 有余力再做",
+    "P4": "P4 暂缓"
+  },
+  "roi_labels": {
+    "Very High": "很高",
+    "High": "高",
+    "Medium": "中",
+    "Low": "低"
+  },
+  "stage_labels": {
+    "screening": "简历筛选",
+    "interview": "面试",
+    "project": "项目证明",
+    "application": "投递",
+    "defer": "暂缓"
+  },
+  "role_labels": {
+    "llm_algorithm_intern": "大模型算法实习生",
+    "ai_engineer": "AI 工程师",
+    "ml_engineer": "机器学习工程师",
+    "data_scientist": "数据科学家",
+    "ai_product_manager": "AI 产品经理",
+    "backend_ai_engineer": "AI 后端工程师"
+  },
+  "fixed": {
+    "target_route": "目标路线：{role}，约 {weeks} 周，每周 {weekly_hours} 小时。",
+    "usable_capacity": "扣除缓冲后，可用路线容量约 {usable_hours} 小时。",
+    "route_confidence": "路线置信度：{confidence}。",
+    "assumption": "假设：{item}",
+    "missing_context": "补充这些信息会提高准确度：{items}。",
+    "main_blocker_no_project": "主要阻塞：缺少可检查的项目证据，所以学习必须立刻产出可展示作品。",
+    "resume_risk": "简历风险：尽早围绕已交付证据重写简历，不要拖到最后。",
+    "timeline_risk": "时间风险：必须砍掉 P3/P4 任务，而不是把所有任务硬塞进计划。",
+    "first_move": "第一步：{skill}，因为它最能快速产生当前路线信号。",
+    "produce": "产出",
+    "estimated_readiness": "预计准备度：约 {weeks} 个专注周，合计 {hours} 路线小时。",
+    "behind_detected": "检测到进度落后：{value}",
+    "yes": "是",
+    "no": "否",
+    "keep": "保留：{items}",
+    "cut": "砍掉或暂缓：{items}",
+    "default_keep": "最重要的 P1 路线项",
+    "default_cut": "P3/P4 任务",
+    "deliverable_prefix": "可检查产出：",
+    "resume_application_loop": "围绕最强项目证据推进简历、投递和面试闭环。",
+    "route_warning": "路线调整：如果进度继续落后，先砍低 ROI 项，不要降低项目、README、评估和简历证据质量。"
+  },
+  "next_7_days": {
+    "behind": [
+      "冻结新课程；只推进当前项目、简历 bullets 和投递。",
+      "在一个可见作品交付前，砍掉所有 P3/P4 项。",
+      "先缩小项目范围，不要牺牲 README、评估、demo 或简历证据质量。"
+    ],
+    "normal": [
+      "启动第一个 P1 任务，并先定义可见证据再学习。",
+      "至少保留一次学习时段用于简历或投递转换。",
+      "每周复盘路线；一旦进度滑坡，立刻砍低 ROI 任务。"
+    ]
+  },
+  "warnings": {
+    "cuda": "不要从 CUDA 开始，除非目标岗位明确要求 GPU kernel 或系统优化。",
+    "theory": "不要第一个月只写理论笔记；项目证据和面试证据要同步产生。",
+    "resume": "简历弱或泛泛而谈会卡住筛选；继续加课前，先把 bullets 改成围绕已交付证据。",
+    "project": "没有项目证据时，投递会显得空泛；大规模投递前先交付一个有边界的项目。",
+    "communication": "英语技术表达弱会浪费面试机会；每周练习项目解释。",
+    "timeline": "时间不匹配：按当前投入，最短路径约需要 {weeks} 个专注周，因此必须砍范围或增加每周时间。",
+    "buffer": "缓冲风险：最短路径勉强符合日历，但对 bug、面试、考试或缺勤几乎没有余量。"
+  },
+  "skill_names": {
+    "Git + GitHub workflow": "Git 与 GitHub 工作流",
+    "Linux + CLI basics": "Linux 与命令行基础",
+    "Python fluency": "Python 熟练度",
+    "DS&A interview basics": "数据结构与算法面试基础",
+    "PyTorch fundamentals": "PyTorch 基础",
+    "HuggingFace transformers": "HuggingFace Transformers",
+    "Transformer fundamentals": "Transformer 基础",
+    "One RAG project with evaluation": "一个带评估的 RAG 项目",
+    "Model fine-tuning with LoRA": "LoRA 模型微调",
+    "Resume rewrite around proof": "围绕证据重写简历",
+    "Application system + outreach": "投递系统与主动联系",
+    "SQL + data analysis basics": "SQL 与数据分析基础",
+    "Statistics + experiment thinking": "统计与实验思维",
+    "Backend API for AI app": "AI 应用后端 API",
+    "Product case study for AI PM": "AI 产品经理案例研究",
+    "English technical communication": "英语技术表达",
+    "CUDA fundamentals": "CUDA 基础",
+    "Deep theory proofs": "深度理论证明"
+  },
+  "skill_details": {
+    "Git + GitHub workflow": {
+      "why": "招聘者和面试官会默认你有可见代码历史和基本协作意识。",
+      "first_action": "创建一个干净仓库，写 README，并为每个项目里程碑提交 commit。",
+      "proof": "公开仓库，包含安装说明、提交记录和简短技术 README。",
+      "regret": "Git 太晚补，会让强项目也显得未完成、难审查。"
+    },
+    "Linux + CLI basics": {
+      "why": "几乎所有 AI/后端工作流都会用到 shell、环境、日志和服务器。",
+      "first_action": "练习环境配置、运行脚本、安装包、查看日志和 SSH 基本概念。",
+      "proof": "项目安装脚本或评审者能跑通的 README 配置章节。",
+      "regret": "命令行太晚补，会拖慢所有项目，也让技术面更混乱。"
+    },
+    "Python fluency": {
+      "why": "Python 是模型工作、数据工作流和许多编码面试的默认语言。",
+      "first_action": "在主项目里实现数据加载、API 调用、错误处理和基础测试。",
+      "proof": "可读的 Python 模块，而不只是 notebook。",
+      "regret": "Python 弱会让你在面试中忙着处理语法，而不是解释思路。"
+    },
+    "DS&A interview basics": {
+      "why": "数组、哈希表、字符串、树和基础动态规划能避免早期技术筛选失败。",
+      "first_action": "做 20 道定向题：数组、字符串、哈希表、二分、树和一个 DP 模式。",
+      "proof": "题目日志，记录模式、错误和修正解法。",
+      "regret": "拖延算法基础，可能浪费项目终于换来的面试机会。"
+    },
+    "PyTorch fundamentals": {
+      "why": "它是从 ML 概念走向可信 AI 项目证据的最快实践桥梁。",
+      "first_action": "训练并评估一个小分类器或 embedding 模型，解释 tensor、loss 和 gradient。",
+      "proof": "包含训练循环、指标和一次错误分析的 notebook 或脚本。",
+      "regret": "没有 PyTorch 基础，LLM/ML 项目容易像 API demo，而不像工程证据。"
+    },
+    "HuggingFace transformers": {
+      "why": "它能让学生快速构建 LLM demo，而不是假装训练前沿模型。",
+      "first_action": "在项目中使用一个小型开源模型或 embedding 模型，并记录模型限制。",
+      "proof": "可复现命令能跑通的推理或 embedding pipeline。",
+      "regret": "太晚学 HuggingFace，容易困在理论里，而同龄人已经交付 LLM demo。"
+    },
+    "Transformer fundamentals": {
+      "why": "Attention、tokenization、embedding 和训练/推理权衡常出现在 LLM 面试中。",
+      "first_action": "写一页说明 tokenization、attention、embedding、context length 和推理成本。",
+      "proof": "一页面试笔记，加上项目 README 中连接概念和实现的章节。",
+      "regret": "你可能交付了 LLM 项目，却解释不清为什么有效或失败。"
+    },
+    "One RAG project with evaluation": {
+      "why": "有边界的 RAG 项目能同时提供检索、prompt、评估和部署的简历证据。",
+      "first_action": "围绕真实文档集做检索，并比较至少两种检索或 prompt 设置。",
+      "proof": "demo、README、检索指标、失败案例和简历 bullet。",
+      "regret": "没有一个强项目，投递只能依赖口头 claims，而不是证据。"
+    },
+    "Model fine-tuning with LoRA": {
+      "why": "它是低成本训练的实践替代方案，也能提供面试可讲的权衡故事。",
+      "first_action": "在窄数据集上微调小模型或 adapter，并比较前后行为。",
+      "proof": "实验日志，包含数据集、设置、指标和失败例子。",
+      "regret": "只有目标岗位强调模型适配时，微调太晚才是真遗憾。"
+    },
+    "Resume rewrite around proof": {
+      "why": "弱简历会隐藏真实能力；快速重写往往比继续上课更能换来面试。",
+      "first_action": "用问题、技术栈、实现细节、指标和权衡重写项目 bullets。",
+      "proof": "一页针对目标岗位的简历，含项目 bullets 和关键词。",
+      "regret": "你可能真的有能力，但简历隐藏证据，导致零面试。"
+    },
+    "Application system + outreach": {
+      "why": "offer 概率需要投递量、内推和定向跟进，而不只是学习。",
+      "first_action": "建 tracker，筛 50 个岗位，发 5 条内推消息，并按周批量投递。",
+      "proof": "投递 tracker，含状态、内推目标、跟进日期和备注。",
+      "regret": "等到完全准备好，可能会变成有能力但没人看见。"
+    },
+    "SQL + data analysis basics": {
+      "why": "SQL 是数据岗位常见筛选项，也是产品/AI 分析的实用技能。",
+      "first_action": "练习 join、聚合、窗口函数和一个业务分析小案例。",
+      "proof": "包含 SQL 查询和解释的 notebook 或 Markdown 案例。",
+      "regret": "很多数据面试会在 ML 深度被看到前就用 SQL 过滤候选人。"
+    },
+    "Statistics + experiment thinking": {
+      "why": "统计、指标和实验设计是数据与 AI PM 岗位的核心筛选点。",
+      "first_action": "用真实产品例子解释一次 A/B 测试、一个指标权衡和一个失败模式。",
+      "proof": "案例研究，含指标定义、假设、分析计划和决策。",
+      "regret": "指标思维太晚补，会让项目显得技术聪明但业务盲。"
+    },
+    "Backend API for AI app": {
+      "why": "AI 后端岗位需要证明你能把模型包装成可靠 API 和服务。",
+      "first_action": "构建一个 API endpoint，包含校验、日志、缓存或限流，以及 demo 请求。",
+      "proof": "FastAPI 或类似服务，包含 README、测试和部署说明。",
+      "regret": "后端证据太晚补，会让你看起来只是模型使用者，而不是工程师。"
+    },
+    "Product case study for AI PM": {
+      "why": "AI PM 候选人需要展示用户问题、指标、路线图判断和权衡。",
+      "first_action": "为一个 AI 功能写简洁 PRD，包含用户问题、MVP、指标、风险和评估方案。",
+      "proof": "作品集案例，包含 PRD、指标树和模型风险章节。",
+      "regret": "产品证据太晚补，会让 AI PM 投递像泛泛兴趣，而不是 PM 准备度。"
+    },
+    "English technical communication": {
+      "why": "实习面试和主动联系都需要简洁解释项目、权衡和动机。",
+      "first_action": "录三段 2 分钟项目讲解，并不断改写直到清晰。",
+      "proof": "项目 pitch 脚本、STAR 故事和录音自评笔记。",
+      "regret": "你可能懂材料，却没能把信心和结构传达出去。"
+    },
+    "CUDA fundamentals": {
+      "why": "CUDA 对专门系统岗重要，但通常不是弱简历学生争取实习的第一步。",
+      "first_action": "只有在已有项目证据或岗位明确要求时，才做一个小 profiling 练习。",
+      "proof": "小 kernel 或 profiling 笔记，不要变成一个月的绕路。",
+      "regret": "CUDA 只对系统重岗位是真遗憾；多数学生先学它会推迟拿 offer。"
+    },
+    "Deep theory proofs": {
+      "why": "理论有价值，但在项目和筛选证据前过度学习，常常会延迟面试证明。",
+      "first_action": "理论只覆盖项目和面试问题需要解释的部分。",
+      "proof": "和实现选择直接相关的精简面试笔记。",
+      "regret": "遗憾不是没学理论，而是躲进理论里，简历仍然空。"
+    }
+  },
+  "project_playbooks": {
+    "llm_algorithm_intern": [
+      "基于课程、论文或政策语料做 RAG，并包含检索评估和失败分析。",
+      "在窄指令数据集上做 LoRA 微调，并给出前后对比。",
+      "只有在已有应用项目证据后，再做 mini transformer 或 attention 可视化。"
+    ],
+    "ai_engineer": [
+      "做一个 RAG 客服助手，包含日志、prompt 版本、检索指标和 fallback 行为。",
+      "做一个会调用 API、校验输出并记录失败的 LLM tool-use 应用。",
+      "做一个对比 prompt、模型、延迟和成本的评估 dashboard。"
+    ],
+    "ml_engineer": [
+      "端到端 ML pipeline，包含 train/eval split、baseline、模型对比和保存 artifact。",
+      "实验追踪小项目，包含错误分析和可复现脚本。",
+      "小模型部署 demo，提供 API 和 batch inference 两种模式。"
+    ],
+    "data_scientist": [
+      "SQL-heavy 业务分析案例，最后给出决策建议。",
+      "A/B test 分析，包含指标选择、power caveat 和分群分析。",
+      "先做强探索分析和 baseline，再加入预测模型。"
+    ],
+    "ai_product_manager": [
+      "AI 功能 PRD，包含用户问题、MVP、成功指标、评估计划和风险控制。",
+      "拆解两个 AI 产品，并给出路线图建议。",
+      "为一个产品流程设计 LLM 质量评估方案。"
+    ],
+    "backend_ai_engineer": [
+      "FastAPI AI 服务，包含校验、日志、缓存、限流和部署说明。",
+      "RAG 后端，包含异步 ingestion、向量库、评估 endpoint 和基础可观测性。",
+      "模型 API wrapper，包含队列、重试、成本和延迟保护。"
+    ]
+  }
+}

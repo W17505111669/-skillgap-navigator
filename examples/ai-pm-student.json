@@ -1,0 +1,17 @@
+{
+  "university": "state university",
+  "major": "information systems",
+  "year": "senior",
+  "gpa_level": "average",
+  "target_role": "AI Product Manager",
+  "target_company_level": "AI startup",
+  "current_skills": ["basic Python", "user research class", "PowerPoint"],
+  "current_projects": ["class project analyzing chatbot UX"],
+  "weak_areas": ["metrics", "PRD", "AI evaluation", "resume"],
+  "weekly_study_time": 7,
+  "timeline": "6 weeks",
+  "resume_status": "weak",
+  "coding_level": "beginner",
+  "math_level": "basic statistics",
+  "english_level": "strong"
+}

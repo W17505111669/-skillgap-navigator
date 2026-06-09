@@ -1,0 +1,17 @@
+{
+  "university": "regional university",
+  "major": "software engineering",
+  "year": "junior",
+  "gpa_level": "average",
+  "target_role": "Backend AI Engineer",
+  "target_company_level": "mid-size AI company",
+  "current_skills": ["Python", "basic REST API", "Git"],
+  "current_projects": ["todo app backend"],
+  "weak_areas": ["LLM integration", "logging", "deployment", "DS&A"],
+  "weekly_study_time": 12,
+  "timeline": "10 weeks",
+  "resume_status": "okay but generic",
+  "coding_level": "intermediate",
+  "math_level": "basic",
+  "english_level": "can interview with practice"
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "SkillGap Navigator"
+  short_description: "Find the highest-ROI route to internship readiness."
+  default_prompt: "Use $skillgap-navigator to identify what I should learn first for my target internship."
+
+policy:
+  allow_implicit_invocation: true

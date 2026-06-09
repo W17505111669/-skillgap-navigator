@@ -1,0 +1,9 @@
+role=backend_ai_engineer
+minimum_path=Linux + CLI basics > Backend API for AI app > One RAG project with evaluation > DS&A interview basics > Resume rewrite around proof > Application system + outreach > HuggingFace transformers
+top_p1=Resume rewrite around proof > Linux + CLI basics > Application system + outreach > One RAG project with evaluation > Backend API for AI app > DS&A interview basics
+defer=CUDA fundamentals > Deep theory proofs
+behind=false
+keep=Linux + CLI basics > Backend API for AI app > One RAG project with evaluation > DS&A interview basics
+cut=CUDA fundamentals > Deep theory proofs
+next_7_days=Start the first P1 task and define a visible proof artifact before studying. | Reserve at least one session for resume or application conversion. | Review route weekly and cut low-ROI tasks when progress slips.
+warnings=3

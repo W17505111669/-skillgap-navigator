@@ -1,0 +1,16 @@
+# SkillGap Navigator Route
+## 1. Current Diagnosis
+- First move: Linux + CLI basics because it creates the fastest route signal right now.
+- Route confidence: High.
+## 2. Skill Gap Radar
+| Critical missing | Backend API for AI app | 16 | High | P1 | FastAPI or similar service with README, tests, and deployment notes. |
+## 3. High ROI Learning Sequence
+| P1 | screening | Linux + CLI basics | 6 | Very High | Practice environment setup, running scripts, package install, log inspection, and basic SSH concepts. | Almost every AI/backend workflow uses shell, environments, logs, and servers. |
+| P1 | project | Backend API for AI app | 16 | High | Build one API endpoint with validation, logging, caching or rate limits, and a demo request. | Backend AI roles need proof that models can be wrapped in reliable APIs and services. |
+## 4. Minimum Internship Path
+Estimated readiness: about 8 focused week(s) for 92 route hour(s).
+## 7. Resume Project Suggestions
+- FastAPI AI service with validation, logging, caching, rate limits, and deployment notes.
+## 9. Weekly Adjustment Strategy
+- Keep: Linux + CLI basics, Backend API for AI app, One RAG project with evaluation, DS&A interview basics
+- Cut or defer: CUDA fundamentals, Deep theory proofs

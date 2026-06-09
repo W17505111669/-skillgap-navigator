@@ -1,0 +1,18 @@
+{
+  "university": "regional university",
+  "major": "computer science",
+  "year": "junior",
+  "gpa_level": "average",
+  "target_role": "大模型算法实习生",
+  "target_company_level": "AI startup",
+  "current_skills": "Python basics、Git basics，PyTorch basics",
+  "current_projects": "未完成 RAG project",
+  "weak_areas": "resume；project polish；applications",
+  "weekly_study_time": "10 hours/week",
+  "timeline": "14天",
+  "resume_status": "weak",
+  "coding_level": "beginner",
+  "math_level": "basic",
+  "english_level": "ok",
+  "progress_update": "进度落后，RAG 项目未完成，卡住了，还在看显卡优化教程"
+}

@@ -1,0 +1,9 @@
+role=ai_product_manager
+minimum_path=Product case study for AI PM > Statistics + experiment thinking > English technical communication > Resume rewrite around proof
+top_p1=Resume rewrite around proof > Product case study for AI PM > Application system + outreach > Statistics + experiment thinking > SQL + data analysis basics > English technical communication
+defer=Model fine-tuning with LoRA > Deep theory proofs > CUDA fundamentals
+behind=false
+keep=Product case study for AI PM > Statistics + experiment thinking > English technical communication > Resume rewrite around proof
+cut=Model fine-tuning with LoRA > Deep theory proofs > CUDA fundamentals
+next_7_days=Start the first P1 task and define a visible proof artifact before studying. | Reserve at least one session for resume or application conversion. | Review route weekly and cut low-ROI tasks when progress slips.
+warnings=4

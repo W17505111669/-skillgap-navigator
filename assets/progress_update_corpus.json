@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "idioms_then_unfinished_and_time_pressure",
+      "language": "en",
+      "case_type": "false_positive_with_true_positive",
+      "signal_family": "behind",
+      "progress_update": "I worked behind the scenes on outreach and no time was wasted on polish, but the RAG project is still unfinished and I am running out of time before applications.",
+      "expected_signals": {
+        "present": true,
+        "behind": true,
+        "cuda_detour": false
+      },
+      "expected_warning_codes": [
+        "progress_update:route_correction"
+      ]
+    },
+    {
+      "name": "negated_behind_then_gpu_detour",
+      "language": "en",
+      "case_type": "negation_with_cuda_detour",
+      "signal_family": "cuda_detour",
+      "progress_update": "I am not behind on the API work, but I spent the last two nights on GPU tuning videos instead of shipping the demo.",
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": true
+      },
+      "expected_warning_codes": [
+        "progress_update:cuda_detour"
+      ]
+    },
+    {
+      "name": "all_clear_with_false_positive_idioms",
+      "language": "en",
+      "case_type": "clean_false_positive",
+      "signal_family": "clean",
+      "progress_update": "I worked behind the scenes, no time was wasted, and I am not late; the resume and API demo are on schedule.",
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": false
+      },
+      "expected_warning_codes": []
+    },
+    {
+      "name": "chinese_negation_then_real_delay",
+      "language": "zh",
+      "case_type": "negation_with_true_positive",
+      "signal_family": "behind",
+      "progress_update": "\u6ca1\u6709\u843d\u540e\uff0c\u7b80\u5386\u4e5f\u4e0d\u662f\u95ee\u9898\uff0c\u4f46 RAG \u9879\u76ee\u672a\u5b8c\u6210\uff0c\u65f6\u95f4\u4e0d\u591f\uff0c\u9700\u8981\u5220\u6389\u989d\u5916\u7406\u8bba\u5b66\u4e60\u3002",
+      "expected_signals": {
+        "present": true,
+        "behind": true,
+        "cuda_detour": false
+      },
+      "expected_warning_codes": [
+        "progress_update:route_correction"
+      ]
+    },
+    {
+      "name": "boundary_and_suffix_filters_stay_clear",
+      "language": "en",
+      "case_type": "boundary_suffix_clean",
+      "signal_family": "clean",
+      "progress_update": "The latest update is stable, debugging took time behind the scenes, no time lost on tutorials, and the project is finished.",
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": false
+      },
+      "expected_warning_codes": []
+    },
+    {
+      "name": "false_positive_idioms_then_true_behind_and_cuda",
+      "language": "en",
+      "case_type": "false_positive_with_multi_signal",
+      "signal_family": "behind_and_cuda",
+      "progress_update": "No time was wasted on setup; I worked behind the scenes with teammates, but I fell behind on the deliverable and used a CUDA tutorial to debug deployment.",
+      "expected_signals": {
+        "present": true,
+        "behind": true,
+        "cuda_detour": true
+      },
+      "expected_warning_codes": [
+        "progress_update:route_correction",
+        "progress_update:cuda_detour"
+      ]
+    },
+    {
+      "name": "zh_negated_status_clean",
+      "language": "zh",
+      "case_type": "negated_clean",
+      "signal_family": "clean",
+      "progress_update": "\u672c\u5468\u6ca1\u6709\u5ef6\u671f\uff0c\u4e5f\u6ca1\u6709\u5361\u4f4f\uff0cRAG demo \u5df2\u7ecf\u5b8c\u6210\uff0c\u7b80\u5386\u4e5f\u6309\u8ba1\u5212\u66f4\u65b0\uff0c\u6ca1\u6709\u65f6\u95f4\u6d6a\u8d39\u5728\u65e0\u5173\u8bfe\u7a0b\u4e0a\u3002",
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": false
+      },
+      "expected_warning_codes": []
+    },
+    {
+      "name": "zh_negated_behind_with_gpu_detour",
+      "language": "zh",
+      "case_type": "negation_with_cuda_detour",
+      "signal_family": "cuda_detour",
+      "progress_update": "\u9879\u76ee\u6ca1\u6709\u843d\u540e\uff0c\u63a5\u53e3\u4e5f\u6309\u65f6\u5b8c\u6210\uff0c\u4f46\u6211\u8fd9\u5468\u82b1\u4e86\u5f88\u591a\u65f6\u95f4\u770b\u663e\u5361\u4f18\u5316\u548c CUDA/GPU \u89c6\u9891\uff0c\u6ca1\u6709\u7ee7\u7eed\u6253\u78e8\u7b80\u5386\u3002",
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": true
+      },
+      "expected_warning_codes": [
+        "progress_update:cuda_detour"
+      ]
+    },
+    {
+      "name": "zh_false_positive_then_real_behind_and_gpu",
+      "language": "zh",
+      "case_type": "false_positive_with_multi_signal",
+      "signal_family": "behind_and_cuda",
+      "progress_update": "\u6ca1\u6709\u843d\u540e\u8fd9\u4e2a\u8bf4\u6cd5\u4e0d\u51c6\u786e\uff0c\u4f46 RAG \u9879\u76ee\u672a\u5b8c\u6210\uff0c\u8c03\u8bd5\u8fd8\u5361\u4f4f\uff0c\u6211\u53c8\u53bb\u770b\u663e\u5361\u4f18\u5316\u6559\u7a0b\uff0c\u5bfc\u81f4\u7533\u8bf7\u6750\u6599\u6765\u4e0d\u53ca\u6574\u7406\u3002",
+      "expected_signals": {
+        "present": true,
+        "behind": true,
+        "cuda_detour": true
+      },
+      "expected_warning_codes": [
+        "progress_update:route_correction",
+        "progress_update:cuda_detour"
+      ]
+    },
+    {
+      "name": "english_negated_clean_with_boundary_terms",
+      "language": "en",
+      "case_type": "negated_clean",
+      "signal_family": "clean",
+      "progress_update": "I am no longer behind and not stuck; the latest build is finished, I did not use GPU work, and the resume update is on schedule.",
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": false
+      },
+      "expected_warning_codes": []
+    },
+    {
+      "name": "english_marker_before_negation_clean",
+      "language": "en",
+      "case_type": "marker_before_negation_clean",
+      "signal_family": "clean",
+      "progress_update": "GPU was not studied this week and CUDA was not used; I kept focus on the FastAPI demo, finished the resume update, and stayed on schedule without detours.",
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": false
+      },
+      "expected_warning_codes": []
+    },
+    {
+      "name": "zh_marker_before_negation_clean",
+      "language": "zh",
+      "case_type": "marker_before_negation_clean",
+      "signal_family": "clean",
+      "progress_update": "\u8fd9\u5468\u663e\u5361\u4e5f\u6ca1\u770b\uff0cRAG demo \u5df2\u7ecf\u6309\u8ba1\u5212\u5b8c\u6210\uff0c\u7b80\u5386\u4e5f\u66f4\u65b0\u5b8c\uff0c\u7533\u8bf7\u6750\u6599\u6309\u65f6\u6574\u7406\uff0c\u6ca1\u6709\u65b0\u589e\u4f4e ROI \u8bfe\u7a0b\u3002",
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": false
+      },
+      "expected_warning_codes": []
+    },
+    {
+      "name": "zh_mixed_script_cuda_negation_clean",
+      "language": "zh",
+      "case_type": "marker_before_negation_clean",
+      "signal_family": "clean",
+      "progress_update": "\u8fd9\u5468 CUDA \u4e5f\u6ca1\u6709\u7528\uff0cGPU \u6ca1\u6709\u770b\uff0c\u6211\u628a\u65f6\u95f4\u653e\u5728 RAG demo\u3001\u7b80\u5386\u548c\u6295\u9012\u8868\u4e0a\uff0c\u9879\u76ee\u6309\u8ba1\u5212\u63a8\u8fdb\u3002",
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": false
+      },
+      "expected_warning_codes": []
+    }
+  ]
+}

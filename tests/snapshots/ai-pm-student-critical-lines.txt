@@ -1,0 +1,17 @@
+# SkillGap Navigator Route
+## 1. Current Diagnosis
+- First move: Product case study for AI PM because it creates the fastest route signal right now.
+- Route confidence: High.
+## 2. Skill Gap Radar
+| Critical missing | Product case study for AI PM | 15 | Very High | P1 | Portfolio case study with PRD, metric tree, and model-risk section. |
+## 3. High ROI Learning Sequence
+| P1 | project | Product case study for AI PM | 15 | Very High | Write a concise PRD for an AI feature with user problem, MVP, metrics, risks, and evaluation plan. | AI PM candidates need user problem framing, metrics, roadmap judgment, and tradeoffs. |
+| P1 | interview | Statistics + experiment thinking | 20 | High | Explain one A/B test, one metric tradeoff, and one failure mode using a real product example. | Statistics, metrics, and experiment design are core screens for data and AI PM roles. |
+## 4. Minimum Internship Path
+Estimated readiness: about 8 focused week(s) for 56 route hour(s).
+## 6. Avoid These Time Wasters
+- Timeline mismatch: the minimum route needs about 8 focused week(s) at current hours, so scope must be cut or weekly hours increased.
+## 7. Resume Project Suggestions
+- AI feature PRD with user problem, MVP, success metrics, evaluation plan, and risk controls.
+## 9. Weekly Adjustment Strategy
+- Cut or defer: Model fine-tuning with LoRA, Deep theory proofs, CUDA fundamentals

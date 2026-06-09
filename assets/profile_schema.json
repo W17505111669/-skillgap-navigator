@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkillGap Navigator Student Profile",
+  "type": "object",
+  "required": [
+    "target_role",
+    "weekly_study_time",
+    "timeline",
+    "resume_status",
+    "coding_level"
+  ],
+  "$defs": {
+    "string_list_or_text": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ]
+    }
+  },
+  "properties": {
+    "university": {
+      "type": "string",
+      "description": "School or institution context. Optional but useful for calibration."
+    },
+    "major": {
+      "type": "string",
+      "description": "Student major or academic program."
+    },
+    "year": {
+      "type": "string",
+      "description": "Academic year, such as freshman, sophomore, junior, senior, master year 1."
+    },
+    "gpa_level": {
+      "type": "string",
+      "description": "Qualitative GPA level, such as strong, average, weak, or unknown."
+    },
+    "target_role": {
+      "type": "string",
+      "description": "Target role, such as LLM Algorithm Intern, AI Engineer, ML Engineer, Data Scientist, AI Product Manager, Backend AI Engineer."
+    },
+    "target_company_level": {
+      "type": "string",
+      "description": "Target employer level or type, such as AI startup, mid-size AI company, big tech, top lab."
+    },
+    "current_skills": {
+      "$ref": "#/$defs/string_list_or_text",
+      "description": "Skills the student can already use. Accepts an array or delimited text."
+    },
+    "current_projects": {
+      "$ref": "#/$defs/string_list_or_text",
+      "description": "Completed or in-progress projects. Accepts an array or delimited text; use an empty array when the student has no projects."
+    },
+    "weak_areas": {
+      "$ref": "#/$defs/string_list_or_text",
+      "description": "Known weaknesses, blockers, or areas of low confidence. Accepts an array or delimited text."
+    },
+    "weekly_study_time": {
+      "oneOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ],
+      "description": "Weekly study availability, either numeric hours or text such as 10 hours/week."
+    },
+    "timeline": {
+      "type": "string",
+      "description": "Timeline until interview readiness or application deadline, such as 8 weeks, 2 months, 14 days, Chinese duration text, or urgent-short wording."
+    },
+    "resume_status": {
+      "type": "string",
+      "description": "Resume quality, such as weak, generic, okay, strong."
+    },
+    "coding_level": {
+      "type": "string",
+      "description": "Coding level, such as beginner, intermediate, strong."
+    },
+    "math_level": {
+      "type": "string",
+      "description": "Math background, such as basic linear algebra, probability, statistics."
+    },
+    "english_level": {
+      "type": "string",
+      "description": "English reading, writing, or interview communication level."
+    },
+    "progress_update": {
+      "type": "string",
+      "description": "Optional route correction update in English or Chinese, such as fell behind, project unfinished, stuck, delayed, not enough time, CUDA/GPU detour, or equivalent Chinese status text."
+    }
+  },
+  "additionalProperties": true
+}

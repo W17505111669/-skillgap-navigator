@@ -1,0 +1,714 @@
+{
+  "schema_version": 1,
+  "role_aliases": {
+    "llm algorithm intern": "llm_algorithm_intern",
+    "llm intern": "llm_algorithm_intern",
+    "large language model intern": "llm_algorithm_intern",
+    "llm算法实习生": "llm_algorithm_intern",
+    "大模型实习生": "llm_algorithm_intern",
+    "大模型算法实习生": "llm_algorithm_intern",
+    "ai engineer": "ai_engineer",
+    "ai工程师": "ai_engineer",
+    "人工智能工程师": "ai_engineer",
+    "ml engineer": "ml_engineer",
+    "machine learning engineer": "ml_engineer",
+    "机器学习工程师": "ml_engineer",
+    "data scientist": "data_scientist",
+    "数据科学家": "data_scientist",
+    "ai product manager": "ai_product_manager",
+    "ai pm": "ai_product_manager",
+    "ai产品经理": "ai_product_manager",
+    "ai 产品经理": "ai_product_manager",
+    "人工智能产品经理": "ai_product_manager",
+    "backend ai engineer": "backend_ai_engineer",
+    "ai backend engineer": "backend_ai_engineer",
+    "ai后端工程师": "backend_ai_engineer",
+    "后端ai工程师": "backend_ai_engineer",
+    "大模型后端工程师": "backend_ai_engineer"
+  },
+  "role_labels": {
+    "llm_algorithm_intern": "LLM Algorithm Intern",
+    "ai_engineer": "AI Engineer",
+    "ml_engineer": "ML Engineer",
+    "data_scientist": "Data Scientist",
+    "ai_product_manager": "AI Product Manager",
+    "backend_ai_engineer": "Backend AI Engineer"
+  },
+  "evidence_sources": {
+    "repo_screening": "Visible GitHub and reproducible setup signals reduce screening friction for technical roles.",
+    "environment_execution": "AI and backend project work usually requires local environments, command-line setup, logs, and deployment literacy.",
+    "coding_screen": "Many internships still include basic coding or implementation screens before deeper role discussion.",
+    "interview_filter": "Common interview filters require explaining tradeoffs, implementation choices, and core concepts under time pressure.",
+    "modeling_implementation": "Modeling roles need evidence that the candidate can train, evaluate, or adapt models beyond API use.",
+    "llm_application": "LLM-oriented roles reward practical retrieval, prompting, evaluation, and model integration evidence.",
+    "project_proof": "Inspectable projects provide stronger hiring proof than course lists or abstract skill claims.",
+    "resume_screening": "Resume bullets and role keywords determine whether project evidence reaches interviewers.",
+    "application_pipeline": "Outreach, referrals, and application volume affect offer probability after readiness improves.",
+    "data_screen": "Data and product analytics roles commonly screen SQL, statistics, metrics, and experiment thinking.",
+    "product_metrics": "AI PM paths require user framing, metrics, risk controls, roadmap judgment, and evaluation plans.",
+    "backend_service": "Backend AI roles require proof that model behavior can be wrapped in reliable services.",
+    "communication_signal": "Clear project explanation affects interviews, outreach, and cross-functional credibility.",
+    "advanced_specialization": "Specialized systems or theory depth matters mainly after minimum screening proof exists.",
+    "opportunity_cost": "Long-horizon advanced study can delay the shortest path to interview-ready proof."
+  },
+  "evidence_source_metadata": {
+    "repo_screening": {
+      "source_type": "official_occupational_profile",
+      "source_title": "O*NET Online: Software Developers",
+      "source_ref": "https://www.onetonline.org/link/details/15-1252.00",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates visible software artifacts and development workflow as screening evidence for technical roles."
+    },
+    "environment_execution": {
+      "source_type": "official_occupational_profile",
+      "source_title": "BLS Occupational Outlook Handbook: Software Developers, Quality Assurance Analysts, and Testers",
+      "source_ref": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates implementation, testing, maintenance, and team software work as core job signals."
+    },
+    "coding_screen": {
+      "source_type": "official_occupational_profile",
+      "source_title": "O*NET Online: Software Developers",
+      "source_ref": "https://www.onetonline.org/link/details/15-1252.00",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates programming ability as a near-term filter for software-oriented internships."
+    },
+    "interview_filter": {
+      "source_type": "career_readiness_framework",
+      "source_title": "NACE Career Readiness Competencies",
+      "source_ref": "https://www.naceweb.org/career-readiness/competencies/career-readiness-defined",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates communication, critical thinking, and technology explanation as interview signals."
+    },
+    "modeling_implementation": {
+      "source_type": "official_occupational_profile",
+      "source_title": "O*NET Online: Data Scientists",
+      "source_ref": "https://www.onetonline.org/link/details/15-2051.00",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates model-building, analysis, and technical implementation evidence for ML/data roles."
+    },
+    "llm_application": {
+      "source_type": "internal_route_heuristic",
+      "source_title": "SkillGap Navigator role signals reference",
+      "source_ref": "references/role_signals.md",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates LLM application proof from the maintained role-signal map because official taxonomies lag this specialization."
+    },
+    "project_proof": {
+      "source_type": "official_occupational_profile",
+      "source_title": "BLS Occupational Outlook Handbook: Software Developers, Quality Assurance Analysts, and Testers",
+      "source_ref": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates inspectable projects as evidence for software design, implementation, testing, and maintenance ability."
+    },
+    "resume_screening": {
+      "source_type": "career_readiness_framework",
+      "source_title": "NACE Career Readiness Competencies",
+      "source_ref": "https://www.naceweb.org/career-readiness/competencies/career-readiness-defined",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates resume bullets around career self-development, communication, technology, and professional evidence."
+    },
+    "application_pipeline": {
+      "source_type": "career_readiness_framework",
+      "source_title": "NACE Career Readiness Competencies",
+      "source_ref": "https://www.naceweb.org/career-readiness/competencies/career-readiness-defined",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates outreach and application execution as career self-development work rather than passive study."
+    },
+    "data_screen": {
+      "source_type": "official_occupational_profile",
+      "source_title": "BLS Occupational Outlook Handbook: Data Scientists",
+      "source_ref": "https://www.bls.gov/ooh/math/data-scientists.htm",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates SQL, statistics, experiment thinking, and data interpretation as data-role filters."
+    },
+    "product_metrics": {
+      "source_type": "internal_route_heuristic",
+      "source_title": "SkillGap Navigator project playbooks reference",
+      "source_ref": "references/project_playbooks.md",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates AI PM proof around user framing, metrics, evaluation plans, and product risk tradeoffs."
+    },
+    "backend_service": {
+      "source_type": "official_occupational_profile",
+      "source_title": "BLS Occupational Outlook Handbook: Software Developers, Quality Assurance Analysts, and Testers",
+      "source_ref": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates service implementation, reliability, testing, and maintainability as backend AI proof."
+    },
+    "communication_signal": {
+      "source_type": "career_readiness_framework",
+      "source_title": "NACE Career Readiness Competencies",
+      "source_ref": "https://www.naceweb.org/career-readiness/competencies/career-readiness-defined",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates clear project explanation, collaboration, and professional communication as hiring signals."
+    },
+    "advanced_specialization": {
+      "source_type": "internal_route_heuristic",
+      "source_title": "SkillGap Navigator ROI model reference",
+      "source_ref": "references/roi_model.md",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates advanced specialization as valuable after minimum screening and interview proof exists."
+    },
+    "opportunity_cost": {
+      "source_type": "internal_route_heuristic",
+      "source_title": "SkillGap Navigator ROI model reference",
+      "source_ref": "references/roi_model.md",
+      "reviewed_on": "2026-06-09",
+      "calibration_note": "Calibrates long-horizon study as a route risk when it delays shorter proof-producing work."
+    }
+  },
+  "skills": [
+    {
+      "name": "Git + GitHub workflow",
+      "hours": 3,
+      "impact": 4.5,
+      "roles": {
+        "llm_algorithm_intern": 4.0,
+        "ai_engineer": 4.5,
+        "ml_engineer": 4.0,
+        "data_scientist": 3.5,
+        "ai_product_manager": 3.0,
+        "backend_ai_engineer": 4.5
+      },
+      "tags": [
+        "foundation",
+        "screening"
+      ],
+      "evidence_refs": [
+        "repo_screening",
+        "resume_screening"
+      ],
+      "stage": "screening",
+      "why": "Recruiters and interviewers expect visible code history and basic collaboration literacy.",
+      "first_action": "Create one clean repository, write a README, and commit every project milestone.",
+      "proof": "Public repo with setup instructions, commits, and a short technical README.",
+      "regret": "Late Git makes even strong projects look unfinished and hard to review."
+    },
+    {
+      "name": "Linux + CLI basics",
+      "hours": 6,
+      "impact": 4.2,
+      "roles": {
+        "llm_algorithm_intern": 4.0,
+        "ai_engineer": 4.5,
+        "ml_engineer": 4.0,
+        "data_scientist": 3.0,
+        "ai_product_manager": 2.0,
+        "backend_ai_engineer": 4.5
+      },
+      "tags": [
+        "foundation",
+        "screening"
+      ],
+      "evidence_refs": [
+        "environment_execution",
+        "backend_service"
+      ],
+      "stage": "screening",
+      "why": "Almost every AI/backend workflow uses shell, environments, logs, and servers.",
+      "first_action": "Practice environment setup, running scripts, package install, log inspection, and basic SSH concepts.",
+      "proof": "Project setup script or README section that a reviewer can run.",
+      "regret": "Late CLI skills slow every project and make technical interviews feel more chaotic."
+    },
+    {
+      "name": "Python fluency",
+      "hours": 18,
+      "impact": 5.0,
+      "roles": {
+        "llm_algorithm_intern": 5.0,
+        "ai_engineer": 5.0,
+        "ml_engineer": 5.0,
+        "data_scientist": 4.5,
+        "ai_product_manager": 2.5,
+        "backend_ai_engineer": 4.0
+      },
+      "tags": [
+        "foundation",
+        "interview"
+      ],
+      "evidence_refs": [
+        "coding_screen",
+        "modeling_implementation"
+      ],
+      "stage": "interview",
+      "why": "Python is the default language for model work, data workflows, and many coding interviews.",
+      "first_action": "Implement small data loading, API calls, error handling, and basic tests inside the main project.",
+      "proof": "Readable Python modules, not only notebooks.",
+      "regret": "Weak Python forces you to spend interview time fighting syntax instead of explaining ideas."
+    },
+    {
+      "name": "DS&A interview basics",
+      "hours": 25,
+      "impact": 4.2,
+      "roles": {
+        "llm_algorithm_intern": 3.5,
+        "ai_engineer": 4.0,
+        "ml_engineer": 4.0,
+        "data_scientist": 3.0,
+        "ai_product_manager": 1.5,
+        "backend_ai_engineer": 4.5
+      },
+      "tags": [
+        "interview"
+      ],
+      "evidence_refs": [
+        "coding_screen",
+        "interview_filter"
+      ],
+      "stage": "interview",
+      "why": "Basic arrays, hash maps, strings, trees, and dynamic programming prevent early technical-screen failure.",
+      "first_action": "Do 20 targeted problems: arrays, strings, hash maps, binary search, trees, and one DP pattern.",
+      "proof": "Problem log with pattern, mistake, and corrected solution.",
+      "regret": "Delaying DS&A can waste the interview chances your project finally earns."
+    },
+    {
+      "name": "PyTorch fundamentals",
+      "hours": 15,
+      "impact": 5.0,
+      "roles": {
+        "llm_algorithm_intern": 5.0,
+        "ai_engineer": 4.5,
+        "ml_engineer": 5.0,
+        "data_scientist": 3.0,
+        "ai_product_manager": 1.0,
+        "backend_ai_engineer": 3.0
+      },
+      "tags": [
+        "modeling",
+        "project"
+      ],
+      "evidence_refs": [
+        "modeling_implementation",
+        "project_proof"
+      ],
+      "stage": "project",
+      "why": "It is the fastest practical bridge from ML concepts to credible AI project evidence.",
+      "first_action": "Train and evaluate one tiny classifier or embedding model; explain tensors, loss, and gradients.",
+      "proof": "Notebook or script with training loop, metrics, and one error analysis note.",
+      "regret": "Without PyTorch basics, LLM/ML projects look like API demos rather than engineering proof."
+    },
+    {
+      "name": "HuggingFace transformers",
+      "hours": 12,
+      "impact": 4.8,
+      "roles": {
+        "llm_algorithm_intern": 5.0,
+        "ai_engineer": 4.5,
+        "ml_engineer": 4.0,
+        "data_scientist": 2.5,
+        "ai_product_manager": 1.5,
+        "backend_ai_engineer": 3.5
+      },
+      "tags": [
+        "llm",
+        "project"
+      ],
+      "evidence_refs": [
+        "llm_application",
+        "project_proof"
+      ],
+      "stage": "project",
+      "why": "It lets a student build LLM demos quickly without pretending to train frontier models.",
+      "first_action": "Use a small open model or embedding model in the project and document model limits.",
+      "proof": "Working inference or embedding pipeline with a reproducible command.",
+      "regret": "Late HuggingFace skills can trap you in theory while peers ship LLM demos."
+    },
+    {
+      "name": "Transformer fundamentals",
+      "hours": 10,
+      "impact": 4.0,
+      "roles": {
+        "llm_algorithm_intern": 5.0,
+        "ai_engineer": 3.5,
+        "ml_engineer": 4.0,
+        "data_scientist": 2.0,
+        "ai_product_manager": 1.5,
+        "backend_ai_engineer": 2.0
+      },
+      "tags": [
+        "llm",
+        "interview"
+      ],
+      "evidence_refs": [
+        "llm_application",
+        "interview_filter"
+      ],
+      "stage": "interview",
+      "why": "Attention, tokenization, embeddings, and training/inference tradeoffs appear in LLM interviews.",
+      "first_action": "Write a one-page explanation of tokenization, attention, embeddings, context length, and inference cost.",
+      "proof": "One-page interview note plus project README section connecting concepts to implementation.",
+      "regret": "You may ship an LLM project but fail to explain why it works or fails."
+    },
+    {
+      "name": "One RAG project with evaluation",
+      "hours": 22,
+      "impact": 5.0,
+      "roles": {
+        "llm_algorithm_intern": 4.5,
+        "ai_engineer": 5.0,
+        "ml_engineer": 4.0,
+        "data_scientist": 3.0,
+        "ai_product_manager": 3.5,
+        "backend_ai_engineer": 4.5
+      },
+      "tags": [
+        "project",
+        "resume"
+      ],
+      "evidence_refs": [
+        "llm_application",
+        "project_proof",
+        "resume_screening"
+      ],
+      "stage": "project",
+      "why": "A scoped RAG project creates resume proof across retrieval, prompts, evaluation, and deployment.",
+      "first_action": "Build retrieval over a real document set and compare at least two retrieval or prompt settings.",
+      "proof": "Demo, README, retrieval metric, failure cases, and resume bullet.",
+      "regret": "Without one strong project, applications rely on claims instead of evidence."
+    },
+    {
+      "name": "Model fine-tuning with LoRA",
+      "hours": 18,
+      "impact": 4.0,
+      "roles": {
+        "llm_algorithm_intern": 4.5,
+        "ai_engineer": 4.0,
+        "ml_engineer": 4.0,
+        "data_scientist": 2.0,
+        "ai_product_manager": 1.0,
+        "backend_ai_engineer": 2.5
+      },
+      "tags": [
+        "llm",
+        "project"
+      ],
+      "evidence_refs": [
+        "llm_application",
+        "modeling_implementation"
+      ],
+      "stage": "project",
+      "why": "It is a practical alternative to expensive training and gives interview-ready tradeoff stories.",
+      "first_action": "Fine-tune a small model or adapter on a narrow dataset and compare before/after behavior.",
+      "proof": "Experiment log with dataset, settings, metric, and failure examples.",
+      "regret": "Late fine-tuning is only a regret if target postings emphasize model adaptation."
+    },
+    {
+      "name": "Resume rewrite around proof",
+      "hours": 5,
+      "impact": 4.8,
+      "roles": {
+        "llm_algorithm_intern": 4.5,
+        "ai_engineer": 4.8,
+        "ml_engineer": 4.5,
+        "data_scientist": 4.5,
+        "ai_product_manager": 4.5,
+        "backend_ai_engineer": 4.5
+      },
+      "tags": [
+        "resume",
+        "screening"
+      ],
+      "evidence_refs": [
+        "resume_screening",
+        "project_proof"
+      ],
+      "stage": "screening",
+      "why": "A weak resume can hide real ability; fast rewriting often unlocks more interviews than more courses.",
+      "first_action": "Rewrite project bullets using problem, stack, implementation detail, metric, and tradeoff.",
+      "proof": "One-page resume with role-specific project bullets and keywords.",
+      "regret": "You can build real skills and still get zero interviews if the resume hides proof."
+    },
+    {
+      "name": "Application system + outreach",
+      "hours": 6,
+      "impact": 4.0,
+      "roles": {
+        "llm_algorithm_intern": 4.0,
+        "ai_engineer": 4.0,
+        "ml_engineer": 4.0,
+        "data_scientist": 4.0,
+        "ai_product_manager": 4.0,
+        "backend_ai_engineer": 4.0
+      },
+      "tags": [
+        "screening"
+      ],
+      "evidence_refs": [
+        "application_pipeline",
+        "resume_screening"
+      ],
+      "stage": "application",
+      "why": "Offer probability needs application volume, referrals, and targeted follow-up, not only studying.",
+      "first_action": "Build a tracker, shortlist 50 roles, send 5 referral messages, and apply in weekly batches.",
+      "proof": "Application tracker with status, referral target, follow-up date, and notes.",
+      "regret": "Waiting for perfect readiness can leave you skilled but invisible."
+    },
+    {
+      "name": "SQL + data analysis basics",
+      "hours": 14,
+      "impact": 4.2,
+      "roles": {
+        "llm_algorithm_intern": 1.5,
+        "ai_engineer": 2.5,
+        "ml_engineer": 3.0,
+        "data_scientist": 5.0,
+        "ai_product_manager": 4.0,
+        "backend_ai_engineer": 2.0
+      },
+      "tags": [
+        "data",
+        "interview"
+      ],
+      "evidence_refs": [
+        "data_screen",
+        "product_metrics"
+      ],
+      "stage": "interview",
+      "why": "SQL is a frequent screen for data roles and a useful product/AI analytics skill.",
+      "first_action": "Practice joins, aggregation, windows, and one business analysis mini-case.",
+      "proof": "SQL notebook or markdown case study with queries and interpretation.",
+      "regret": "Data interviews often filter out candidates before ML depth is even considered."
+    },
+    {
+      "name": "Statistics + experiment thinking",
+      "hours": 16,
+      "impact": 4.0,
+      "roles": {
+        "llm_algorithm_intern": 2.0,
+        "ai_engineer": 2.5,
+        "ml_engineer": 3.5,
+        "data_scientist": 5.0,
+        "ai_product_manager": 4.5,
+        "backend_ai_engineer": 1.5
+      },
+      "tags": [
+        "data",
+        "product",
+        "interview"
+      ],
+      "evidence_refs": [
+        "product_metrics",
+        "data_screen"
+      ],
+      "stage": "interview",
+      "why": "Statistics, metrics, and experiment design are core screens for data and AI PM roles.",
+      "first_action": "Explain one A/B test, one metric tradeoff, and one failure mode using a real product example.",
+      "proof": "Case study with metric definition, hypothesis, analysis plan, and decision.",
+      "regret": "Late metrics thinking makes projects look technically clever but business-blind."
+    },
+    {
+      "name": "Backend API for AI app",
+      "hours": 16,
+      "impact": 4.0,
+      "roles": {
+        "llm_algorithm_intern": 2.0,
+        "ai_engineer": 4.0,
+        "ml_engineer": 2.5,
+        "data_scientist": 1.5,
+        "ai_product_manager": 2.0,
+        "backend_ai_engineer": 5.0
+      },
+      "tags": [
+        "project",
+        "backend"
+      ],
+      "evidence_refs": [
+        "backend_service",
+        "project_proof"
+      ],
+      "stage": "project",
+      "why": "Backend AI roles need proof that models can be wrapped in reliable APIs and services.",
+      "first_action": "Build one API endpoint with validation, logging, caching or rate limits, and a demo request.",
+      "proof": "FastAPI or similar service with README, tests, and deployment notes.",
+      "regret": "Late backend proof can make you look like a model user instead of an engineer."
+    },
+    {
+      "name": "Product case study for AI PM",
+      "hours": 12,
+      "impact": 4.2,
+      "roles": {
+        "llm_algorithm_intern": 1.0,
+        "ai_engineer": 1.0,
+        "ml_engineer": 1.0,
+        "data_scientist": 2.0,
+        "ai_product_manager": 5.0,
+        "backend_ai_engineer": 1.0
+      },
+      "tags": [
+        "product",
+        "resume"
+      ],
+      "evidence_refs": [
+        "product_metrics",
+        "resume_screening"
+      ],
+      "stage": "project",
+      "why": "AI PM candidates need user problem framing, metrics, roadmap judgment, and tradeoffs.",
+      "first_action": "Write a concise PRD for an AI feature with user problem, MVP, metrics, risks, and evaluation plan.",
+      "proof": "Portfolio case study with PRD, metric tree, and model-risk section.",
+      "regret": "Late product proof makes AI PM applications look like generic interest rather than PM readiness."
+    },
+    {
+      "name": "English technical communication",
+      "hours": 12,
+      "impact": 3.8,
+      "roles": {
+        "llm_algorithm_intern": 3.0,
+        "ai_engineer": 3.0,
+        "ml_engineer": 3.0,
+        "data_scientist": 3.5,
+        "ai_product_manager": 4.0,
+        "backend_ai_engineer": 3.0
+      },
+      "tags": [
+        "communication",
+        "interview"
+      ],
+      "evidence_refs": [
+        "communication_signal",
+        "interview_filter"
+      ],
+      "stage": "interview",
+      "why": "Internship interviews and outreach require concise explanation of projects, tradeoffs, and motivation.",
+      "first_action": "Record three 2-minute project explanations and rewrite answers until they are clear.",
+      "proof": "Project pitch script, STAR story, and recorded self-review notes.",
+      "regret": "You may know the material but fail to transmit confidence and structure."
+    },
+    {
+      "name": "CUDA fundamentals",
+      "hours": 40,
+      "impact": 2.8,
+      "roles": {
+        "llm_algorithm_intern": 2.5,
+        "ai_engineer": 1.5,
+        "ml_engineer": 2.0,
+        "data_scientist": 0.5,
+        "ai_product_manager": 0.2,
+        "backend_ai_engineer": 1.0
+      },
+      "tags": [
+        "advanced"
+      ],
+      "evidence_refs": [
+        "advanced_specialization",
+        "opportunity_cost"
+      ],
+      "stage": "defer",
+      "why": "CUDA matters for specialized systems roles, but is usually a poor first move for weak-resume internships.",
+      "first_action": "Only do a small profiling exercise after project proof exists or when postings explicitly request it.",
+      "proof": "Tiny kernel or profiling note, not a month-long detour.",
+      "regret": "CUDA is a regret only for systems-heavy roles; for most students, starting with it delays offers."
+    },
+    {
+      "name": "Deep theory proofs",
+      "hours": 35,
+      "impact": 2.0,
+      "roles": {
+        "llm_algorithm_intern": 2.0,
+        "ai_engineer": 1.0,
+        "ml_engineer": 2.0,
+        "data_scientist": 1.5,
+        "ai_product_manager": 0.5,
+        "backend_ai_engineer": 0.5
+      },
+      "tags": [
+        "advanced",
+        "fake_productivity"
+      ],
+      "evidence_refs": [
+        "advanced_specialization",
+        "opportunity_cost"
+      ],
+      "stage": "defer",
+      "why": "Theory is valuable, but over-studying it before projects and screens often delays interview proof.",
+      "first_action": "Limit theory to explanations needed for the project and interview questions.",
+      "proof": "Concise interview notes connected to implementation choices.",
+      "regret": "The regret is not learning theory; it is hiding in theory while the resume stays empty."
+    }
+  ],
+  "project_playbooks": {
+    "llm_algorithm_intern": [
+      "RAG over a course, paper, or policy corpus with retrieval evaluation and failure analysis.",
+      "LoRA fine-tuning on a narrow instruction dataset with before/after comparison.",
+      "Mini transformer or attention visualizer only after applied project proof exists."
+    ],
+    "ai_engineer": [
+      "RAG customer-support assistant with logs, prompt versions, retrieval metrics, and fallback behavior.",
+      "LLM tool-use app that calls an API, validates outputs, and records failures.",
+      "Evaluation dashboard comparing prompts, models, latency, and cost."
+    ],
+    "ml_engineer": [
+      "End-to-end ML pipeline with train/eval split, baseline, model comparison, and saved artifacts.",
+      "Experiment tracking mini-project with error analysis and reproducible scripts.",
+      "Deployment demo for a small model with API and batch inference modes."
+    ],
+    "data_scientist": [
+      "SQL-heavy business analysis case ending in a decision recommendation.",
+      "A/B test analysis with metric choice, power caveat, and segment analysis.",
+      "Predictive model only after a strong exploratory analysis and baseline."
+    ],
+    "ai_product_manager": [
+      "AI feature PRD with user problem, MVP, success metrics, evaluation plan, and risk controls.",
+      "Competitive teardown of two AI products with roadmap recommendation.",
+      "LLM quality evaluation plan for a product workflow."
+    ],
+    "backend_ai_engineer": [
+      "FastAPI AI service with validation, logging, caching, rate limits, and deployment notes.",
+      "RAG backend with async ingestion, vector store, evaluation endpoint, and basic observability.",
+      "Model API wrapper with queueing, retries, and cost/latency safeguards."
+    ]
+  },
+  "role_seeds": {
+    "llm_algorithm_intern": [
+      "Git + GitHub workflow",
+      "PyTorch fundamentals",
+      "HuggingFace transformers",
+      "One RAG project with evaluation",
+      "Resume rewrite around proof",
+      "Application system + outreach",
+      "Transformer fundamentals"
+    ],
+    "ai_engineer": [
+      "Git + GitHub workflow",
+      "Python fluency",
+      "HuggingFace transformers",
+      "One RAG project with evaluation",
+      "Backend API for AI app",
+      "Resume rewrite around proof",
+      "Application system + outreach"
+    ],
+    "ml_engineer": [
+      "Git + GitHub workflow",
+      "Python fluency",
+      "PyTorch fundamentals",
+      "DS&A interview basics",
+      "Resume rewrite around proof",
+      "Application system + outreach"
+    ],
+    "data_scientist": [
+      "SQL + data analysis basics",
+      "Statistics + experiment thinking",
+      "Python fluency",
+      "Resume rewrite around proof",
+      "Application system + outreach",
+      "DS&A interview basics"
+    ],
+    "ai_product_manager": [
+      "Product case study for AI PM",
+      "Statistics + experiment thinking",
+      "English technical communication",
+      "Resume rewrite around proof",
+      "Application system + outreach"
+    ],
+    "backend_ai_engineer": [
+      "Git + GitHub workflow",
+      "Linux + CLI basics",
+      "Backend API for AI app",
+      "One RAG project with evaluation",
+      "DS&A interview basics",
+      "Resume rewrite around proof",
+      "Application system + outreach"
+    ]
+  }
+}

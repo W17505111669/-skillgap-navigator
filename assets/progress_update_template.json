@@ -1,0 +1,11 @@
+{
+  "target_role": "LLM Algorithm Intern",
+  "timeline": "4 weeks left",
+  "weekly_study_time": 8,
+  "resume_status": "weak",
+  "coding_level": "beginner to intermediate",
+  "current_skills": ["Python basics", "Git basics", "PyTorch basics"],
+  "current_projects": ["unfinished RAG prototype"],
+  "weak_areas": ["project polish", "resume", "applications", "coding interview"],
+  "progress_update": "I fell behind and spent two weeks on CUDA tutorials. My project is unfinished."
+}

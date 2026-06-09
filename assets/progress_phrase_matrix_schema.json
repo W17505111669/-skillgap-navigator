@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkillGap Navigator Progress Phrase Matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "templates",
+    "taxonomy",
+    "coverage_targets",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "templates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "zh"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\{phrase\\}"
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\{phrase\\}"
+        }
+      }
+    },
+    "taxonomy": {
+      "$ref": "#/$defs/progress_phrase_taxonomy"
+    },
+    "coverage_targets": {
+      "$ref": "#/$defs/progress_phrase_coverage_targets"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/progress_phrase_case"
+      }
+    }
+  },
+  "$defs": {
+    "progress_phrase_taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "languages",
+        "signal_families"
+      ],
+      "properties": {
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh"
+            ]
+          }
+        },
+        "signal_families": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "behind",
+              "behind_and_cuda",
+              "clean",
+              "cuda_detour"
+            ]
+          }
+        }
+      }
+    },
+    "progress_phrase_coverage_targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "languages",
+        "signal_families"
+      ],
+      "properties": {
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/progress_phrase_language_coverage_target"
+          }
+        },
+        "signal_families": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/progress_phrase_signal_family_coverage_target"
+          }
+        }
+      }
+    },
+    "progress_phrase_language_coverage_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "minimum_phrases"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "minimum_phrases": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "progress_phrase_signal_family_coverage_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "minimum_phrases"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "behind",
+            "behind_and_cuda",
+            "clean",
+            "cuda_detour"
+          ]
+        },
+        "minimum_phrases": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "progress_phrase_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "language",
+        "signal_family",
+        "phrases",
+        "expected_signals"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "signal_family": {
+          "type": "string",
+          "enum": [
+            "behind",
+            "behind_and_cuda",
+            "clean",
+            "cuda_detour"
+          ]
+        },
+        "phrases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "expected_signals": {
+          "$ref": "#/$defs/progress_update_signals"
+        }
+      }
+    },
+    "progress_update_signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "behind",
+        "cuda_detour"
+      ],
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "behind": {
+          "type": "boolean"
+        },
+        "cuda_detour": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

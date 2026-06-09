@@ -1,0 +1,19 @@
+# SkillGap Navigator Route
+## 1. Current Diagnosis
+- Timeline risk: this route must cut P3/P4 tasks instead of compressing everything.
+- First move: HuggingFace transformers because it creates the fastest route signal right now.
+- Route confidence: Medium.
+## 3. High ROI Learning Sequence
+| P1 | project | HuggingFace transformers | 15 | Very High | Use a small open model or embedding model in the project and document model limits. | It lets a student build LLM demos quickly without pretending to train frontier models. |
+| P1 | application | Application system + outreach | 8 | Very High | Build a tracker, shortlist 50 roles, send 5 referral messages, and apply in weekly batches. | Offer probability needs application volume, referrals, and targeted follow-up, not only studying. |
+## 4. Minimum Internship Path
+Estimated readiness: about 8 focused week(s) for 57 route hour(s).
+## 6. Avoid These Time Wasters
+- Timeline mismatch: the minimum route needs about 8 focused week(s) at current hours, so scope must be cut or weekly hours increased.
+## 9. Weekly Adjustment Strategy
+- Behind schedule detected: True
+- Keep: HuggingFace transformers, One RAG project with evaluation, Resume rewrite around proof, Application system + outreach
+- Cut or defer: CUDA fundamentals, Deep theory proofs
+- Freeze new courses; work only on the current project, resume bullets, and applications.
+- Cut every P3/P4 item until one visible artifact is shipped.
+- Reduce project scope before reducing README, evaluation, demo, or resume proof quality.

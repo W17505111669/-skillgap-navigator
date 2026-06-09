@@ -1,0 +1,17 @@
+# SkillGap Navigator Route
+## 1. Current Diagnosis
+- First move: Git + GitHub workflow because it creates the fastest route signal right now.
+- Route confidence: High.
+## 2. Skill Gap Radar
+| Critical missing | PyTorch fundamentals | 19 | Very High | P1 | Notebook or script with training loop, metrics, and one error analysis note. |
+## 3. High ROI Learning Sequence
+| P1 | screening | Git + GitHub workflow | 4 | Very High | Create one clean repository, write a README, and commit every project milestone. | Recruiters and interviewers expect visible code history and basic collaboration literacy. |
+| P1 | project | One RAG project with evaluation | 28 | Very High | Build retrieval over a real document set and compare at least two retrieval or prompt settings. | A scoped RAG project creates resume proof across retrieval, prompts, evaluation, and deployment. |
+## 4. Minimum Internship Path
+Estimated readiness: about 8 focused week(s) for 80 route hour(s).
+## 5. Weekly Plan
+| 8 | 10 | One RAG project with evaluation + Resume rewrite around proof | Resume/application/interview loop using the strongest project proof. |
+## 6. Avoid These Time Wasters
+- Buffer risk: the minimum route fits the calendar but leaves little slack for bugs, interviews, exams, or missed days.
+## 9. Weekly Adjustment Strategy
+- Cut or defer: CUDA fundamentals, Deep theory proofs

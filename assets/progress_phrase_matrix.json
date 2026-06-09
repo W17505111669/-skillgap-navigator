@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "templates": {
+    "en": "Progress update: {phrase}; the RAG demo, resume, and applications stayed on schedule.",
+    "zh": "\u8fdb\u5ea6\u66f4\u65b0\uff1a{phrase}\uff0c\u8fd9\u662f\u672c\u5468\u72b6\u6001\u8bb0\u5f55\uff0c\u540e\u7eed\u5b89\u6392\u4f1a\u6309\u5b9e\u9645\u4fe1\u53f7\u8c03\u6574\uff0c\u7b80\u5386\u548c\u9879\u76ee\u8bc1\u636e\u7ee7\u7eed\u8ddf\u8fdb\u3002"
+  },
+  "taxonomy": {
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "signal_families": [
+      "behind",
+      "behind_and_cuda",
+      "clean",
+      "cuda_detour"
+    ]
+  },
+  "coverage_targets": {
+    "languages": [
+      {
+        "value": "en",
+        "minimum_phrases": 2
+      },
+      {
+        "value": "zh",
+        "minimum_phrases": 2
+      }
+    ],
+    "signal_families": [
+      {
+        "value": "behind",
+        "minimum_phrases": 2
+      },
+      {
+        "value": "behind_and_cuda",
+        "minimum_phrases": 2
+      },
+      {
+        "value": "clean",
+        "minimum_phrases": 2
+      },
+      {
+        "value": "cuda_detour",
+        "minimum_phrases": 2
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "en_clean_false_positive_phrases",
+      "language": "en",
+      "signal_family": "clean",
+      "phrases": [
+        "I worked behind the scenes",
+        "No time was wasted",
+        "GPU was not studied",
+        "CUDA was not used"
+      ],
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": false
+      }
+    },
+    {
+      "name": "zh_clean_false_positive_phrases",
+      "language": "zh",
+      "signal_family": "clean",
+      "phrases": [
+        "\u6ca1\u6709\u843d\u540e",
+        "\u6ca1\u6709\u5ef6\u671f",
+        "\u663e\u5361\u4e5f\u6ca1\u770b",
+        "CUDA \u4e5f\u6ca1\u6709\u7528",
+        "GPU \u6ca1\u6709\u770b"
+      ],
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": false
+      }
+    },
+    {
+      "name": "en_true_behind_phrases",
+      "language": "en",
+      "signal_family": "behind",
+      "phrases": [
+        "I fell behind",
+        "The RAG project is unfinished",
+        "I am running out of time"
+      ],
+      "expected_signals": {
+        "present": true,
+        "behind": true,
+        "cuda_detour": false
+      }
+    },
+    {
+      "name": "zh_true_behind_phrases",
+      "language": "zh",
+      "signal_family": "behind",
+      "phrases": [
+        "\u8fdb\u5ea6\u843d\u540e",
+        "RAG \u9879\u76ee\u672a\u5b8c\u6210",
+        "\u65f6\u95f4\u4e0d\u591f"
+      ],
+      "expected_signals": {
+        "present": true,
+        "behind": true,
+        "cuda_detour": false
+      }
+    },
+    {
+      "name": "en_true_cuda_phrases",
+      "language": "en",
+      "signal_family": "cuda_detour",
+      "phrases": [
+        "I used a CUDA tutorial",
+        "I worked through GPU tutorials"
+      ],
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": true
+      }
+    },
+    {
+      "name": "zh_true_cuda_phrases",
+      "language": "zh",
+      "signal_family": "cuda_detour",
+      "phrases": [
+        "\u8fd9\u5468\u770b\u4e86 CUDA \u90e8\u7f72\u6559\u7a0b",
+        "\u6211\u8fd8\u5728\u770b\u663e\u5361\u4f18\u5316\u6559\u7a0b"
+      ],
+      "expected_signals": {
+        "present": true,
+        "behind": false,
+        "cuda_detour": true
+      }
+    },
+    {
+      "name": "mixed_true_behind_and_cuda_phrases",
+      "language": "zh",
+      "signal_family": "behind_and_cuda",
+      "phrases": [
+        "\u8fdb\u5ea6\u843d\u540e\uff0c\u8fd8\u5728\u770b\u663e\u5361\u4f18\u5316\u6559\u7a0b",
+        "RAG \u9879\u76ee\u672a\u5b8c\u6210\uff0c\u8fd8\u7528\u4e86 CUDA \u6559\u7a0b"
+      ],
+      "expected_signals": {
+        "present": true,
+        "behind": true,
+        "cuda_detour": true
+      }
+    }
+  ]
+}

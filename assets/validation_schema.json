@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkillGap Navigator Validation Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "validation_schema_version",
+    "valid",
+    "target_role_key",
+    "target_role_label",
+    "input_contract",
+    "profile_flags",
+    "progress_update_signals",
+    "capacity",
+    "error_codes",
+    "errors",
+    "warning_codes",
+    "warnings"
+  ],
+  "properties": {
+    "validation_schema_version": {
+      "type": "integer",
+      "const": 2
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "target_role_key": {
+      "type": "string"
+    },
+    "target_role_label": {
+      "type": "string"
+    },
+    "input_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "missing_required",
+        "missing_recommended",
+        "invalid_fields",
+        "assumptions",
+        "confidence"
+      ],
+      "properties": {
+        "missing_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_recommended": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invalid_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "High",
+            "Medium",
+            "Low"
+          ]
+        }
+      }
+    },
+    "profile_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "no_project_proof",
+          "resume_screening_risk",
+          "coding_foundation_risk",
+          "communication_risk",
+          "short_timeline",
+          "low_weekly_capacity"
+        ]
+      }
+    },
+    "progress_update_signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "behind",
+        "cuda_detour"
+      ],
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "behind": {
+          "type": "boolean"
+        },
+        "cuda_detour": {
+          "type": "boolean"
+        }
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weeks",
+        "weekly_hours",
+        "usable_hours"
+      ],
+      "properties": {
+        "weeks": {
+          "type": "integer"
+        },
+        "weekly_hours": {
+          "type": "number"
+        },
+        "usable_hours": {
+          "type": "number"
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "error_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(missing_required|invalid_field):[a-z_]+$"
+      }
+    },
+    "warning_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(missing_recommended|profile_flag|progress_update):[a-z_]+$"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

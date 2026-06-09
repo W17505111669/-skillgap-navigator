@@ -1,0 +1,12 @@
+- Target route: LLM Algorithm Intern in about 2 week(s) with 10.0 study hour(s)/week.
+- Usable route capacity after buffer: about 17.0 hour(s).
+- Timeline risk: this route must cut P3/P4 tasks instead of compressing everything.
+- First move: HuggingFace transformers because it creates the fastest route signal right now.
+1. HuggingFace transformers: produce Working inference or embedding pipeline with a reproducible command.
+2. One RAG project with evaluation: produce Demo, README, retrieval metric, failure cases, and resume bullet.
+Estimated readiness: about 6 focused week(s) for 57 route hour(s).
+- Timeline mismatch: the minimum route needs about 6 focused week(s) at current hours, so scope must be cut or weekly hours increased.
+- Behind schedule detected: True
+- Keep: HuggingFace transformers, One RAG project with evaluation, Resume rewrite around proof, Application system + outreach
+- Cut or defer: CUDA fundamentals, Deep theory proofs
+- Freeze new courses; work only on the current project, resume bullets, and applications.
